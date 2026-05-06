@@ -2,7 +2,7 @@
 
 A modern, professional web application for healthcare professionals to manage patient appointments and maintain their professional profiles.
 
-## 🎯 Features
+## Features
 
 ### Core Functionality
 - **Professional Authentication**: Secure user registration and login system
@@ -17,7 +17,7 @@ A modern, professional web application for healthcare professionals to manage pa
 - **Frontend**: Jinja2 templates with Bootstrap 5 CSS
 - **Security**: Password hashing with Werkzeug
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Healthcare portal/
@@ -44,7 +44,7 @@ Healthcare portal/
 └── README.md                    # This file
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -101,7 +101,7 @@ Healthcare portal/
 4. **Open your browser**
    Navigate to `http://127.0.0.1:5000`
 
-## 📋 User Guide
+##  User Guide
 
 ### Registration
 1. Click "Register" on the home page
@@ -142,7 +142,7 @@ Healthcare portal/
 - View account information
 - See appointment history
 
-## 🗄️ Database Schema
+##  Database Schema
 
 ### Professional Table
 ```
@@ -176,7 +176,7 @@ created_at
 updated_at
 ```
 
-## 🛠️ Configuration
+##  Configuration
 
 ### Environment Variables
 - `FLASK_ENV`: Set to `development` or `production`
@@ -187,7 +187,7 @@ updated_at
 - `config.py`: Contains all configuration settings
 - Supports development, production, and testing configurations
 
-## 🔐 Security Features
+##  Security Features
 
 - **Password Hashing**: Passwords hashed using Werkzeug's security functions
 - **Session Management**: Secure session cookies
@@ -195,14 +195,14 @@ updated_at
 - **SQL Injection Prevention**: SQLAlchemy parameterized queries
 - **Input Validation**: Server-side validation on all forms
 
-## 📱 Responsive Design
+##  Responsive Design
 
 - Mobile-friendly interface
 - Bootstrap 5 responsive grid
 - Touch-friendly buttons and forms
 - Optimized for all screen sizes
 
-## 🎨 Customization
+##  Customization
 
 ### Changing Colors
 Edit `app/static/style.css` to modify the color scheme:
@@ -225,7 +225,7 @@ All templates are in `app/templates/` using Jinja2 syntax:
 - `base.html`: Navigation and layout
 - Individual pages extend this base template
 
-## 🧪 Flask Shell Commands
+##  Flask Shell Commands
 
 ```bash
 # Open Python shell with app context
@@ -251,7 +251,7 @@ app = db.create_app()
 prof = Professional.query.first()
 ```
 
-## 📈 Future Enhancements
+##  Future Enhancements
 
 Potential features for future versions:
 - Email notifications for appointments
@@ -265,7 +265,7 @@ Potential features for future versions:
 - Advanced reporting and analytics
 - Admin panel for system management
 
-## 🚀 Deployment
+##  Deployment
 
 ### For Production
 1. Update `SECRET_KEY` in `config.py`
@@ -284,11 +284,11 @@ For schema changes, consider using Flask-Migrate:
 pip install Flask-Migrate
 ```
 
-## 📝 License
+##  License
 
 This project is provided as-is for demonstration and POC purposes.
 
-## 🤝 Support
+##  Support
 
 For issues or questions:
 1. Check the project structure and configuration
@@ -296,7 +296,7 @@ For issues or questions:
 3. Verify all dependencies are installed
 4. Check Flask logs for error messages
 
-## 📞 Contact
+##  Contact
 
 For healthcare portal inquiries, contact your system administrator.
 
