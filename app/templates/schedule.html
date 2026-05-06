@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Appointment - Healthcare Professional Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="mb-1"><i class="bi bi-calendar-plus"></i> Schedule New Appointment</h1>
+        <p class="text-muted">Add a new appointment to your schedule</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    <!-- Patient Information -->
+                    <h5 class="mb-3"><i class="bi bi-person"></i> Patient Information</h5>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="patient_name" class="form-label">Patient Name *</label>
+                            <input type="text" class="form-control" id="patient_name" name="patient_name" required
+                                placeholder="Full name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="patient_email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="patient_email" name="patient_email" required
+                                placeholder="patient@email.com">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="patient_phone" class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="patient_phone" name="patient_phone" required
+                            placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Appointment Details -->
+                    <h5 class="mb-3"><i class="bi bi-calendar-event"></i> Appointment Details</h5>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="appointment_type" class="form-label">Appointment Type *</label>
+                            <select class="form-select" id="appointment_type" name="appointment_type" required>
+                                <option value="consultation">Consultation</option>
+                                <option value="follow_up">Follow-up</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="duration_minutes" class="form-label">Duration (minutes) *</label>
+                            <select class="form-select" id="duration_minutes" name="duration_minutes" required>
+                                <option value="15">15 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="90">1.5 hours</option>
+                                <option value="120">2 hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="appointment_date" class="form-label">Date *</label>
+                            <input type="date" class="form-control" id="appointment_date" name="appointment_date"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment_time" class="form-label">Time *</label>
+                            <input type="time" class="form-control" id="appointment_time" name="appointment_time"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="notes" class="form-label">Notes (Optional)</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3"
+                            placeholder="Add any additional notes or special instructions..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-sm-flex">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Schedule Appointment
+                        </button>
+                        <a href="{{ url_for('appointments.list_appointments') }}"
+                            class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Instructions</h5>
+            </div>
+            <div class="card-body">
+                <h6>Requirements</h6>
+                <ul class="small mb-3">
+                    <li>All patient information fields are required</li>
+                    <li>Date and time must be in the future</li>
+                    <li>Select appropriate appointment duration</li>
+                </ul>
+
+                <h6>Tips</h6>
+                <ul class="small mb-0">
+                    <li>Be specific with dates and times</li>
+                    <li>Use notes for special requests or conditions</li>
+                    <li>Follow-up appointments should have shorter durations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow mt-3">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-clock"></i> Your Profile</h5>
+            </div>
+            <div class="card-body small">
+                <dl class="mb-0">
+                    <dt>Specialty</dt>
+                    <dd>{{ professional.specialty }}</dd>
+                    <dt>License</dt>
+                    <dd><code>{{ professional.license_number }}</code></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments - Healthcare Professional Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="mb-1"><i class="bi bi-calendar-check"></i> Appointments</h1>
+        <p class="text-muted">Manage your scheduled appointments</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ url_for('appointments.schedule_appointment') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> New Appointment
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Filter by Status</label>
+                        <div class="btn-group w-100" role="group">
+                            <a href="{{ url_for('appointments.list_appointments', status='scheduled', sort=sort_by) }}"
+                                class="btn btn-outline-primary {% if status_filter == 'scheduled' %}active{% endif %}">
+                                <i class="bi bi-calendar-event"></i> Scheduled
+                            </a>
+                            <a href="{{ url_for('appointments.list_appointments', status='completed', sort=sort_by) }}"
+                                class="btn btn-outline-primary {% if status_filter == 'completed' %}active{% endif %}">
+                                <i class="bi bi-check-circle"></i> Completed
+                            </a>
+                            <a href="{{ url_for('appointments.list_appointments', status='cancelled', sort=sort_by) }}"
+                                class="btn btn-outline-primary {% if status_filter == 'cancelled' %}active{% endif %}">
+                                <i class="bi bi-x-circle"></i> Cancelled
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sort By</label>
+                        <div class="btn-group w-100" role="group">
+                            <a href="{{ url_for('appointments.list_appointments', status=status_filter, sort='upcoming') }}"
+                                class="btn btn-outline-secondary {% if sort_by == 'upcoming' %}active{% endif %}">
+                                <i class="bi bi-arrow-up"></i> Upcoming
+                            </a>
+                            <a href="{{ url_for('appointments.list_appointments', status=status_filter, sort='recent') }}"
+                                class="btn btn-outline-secondary {% if sort_by == 'recent' %}active{% endif %}">
+                                <i class="bi bi-arrow-down"></i> Recent
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Appointments Table -->
+{% if appointments %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table table-hover border">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Contact</th>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>
+                            <strong>{{ appointment.patient_name }}</strong>
+                        </td>
+                        <td>
+                            <small class="text-muted">
+                                <i class="bi bi-envelope"></i> {{ appointment.patient_email }}<br>
+                                <i class="bi bi-telephone"></i> {{ appointment.patient_phone }}
+                            </small>
+                        </td>
+                        <td>
+                            {{ appointment.appointment_datetime.strftime('%b %d, %Y') }}<br>
+                            <small class="text-muted">{{ appointment.appointment_datetime.strftime('%I:%M %p')
+                                }}</small>
+                        </td>
+                        <td>
+                            {% if appointment.appointment_type == 'consultation' %}
+                            <span class="badge bg-info">Consultation</span>
+                            {% elif appointment.appointment_type == 'follow_up' %}
+                            <span class="badge bg-secondary">Follow-up</span>
+                            {% elif appointment.appointment_type == 'emergency' %}
+                            <span class="badge bg-danger">Emergency</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ appointment.duration_minutes }} min</td>
+                        <td>
+                            {% if appointment.status == 'scheduled' %}
+                            <span class="badge bg-success">Scheduled</span>
+                            {% elif appointment.status == 'completed' %}
+                            <span class="badge bg-primary">Completed</span>
+                            {% elif appointment.status == 'cancelled' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{{ url_for('appointments.edit_appointment', appointment_id=appointment.id) }}"
+                                    class="btn btn-outline-primary" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form method="POST"
+                                    action="{{ url_for('appointments.delete_appointment', appointment_id=appointment.id) }}"
+                                    style="display: inline;" onsubmit="return confirm('Delete this appointment?');">
+                                    <button type="submit" class="btn btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+            <p class="mt-3">No appointments found for this filter.</p>
+            <a href="{{ url_for('appointments.schedule_appointment') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Schedule New Appointment
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
